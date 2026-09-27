@@ -3,6 +3,8 @@ Short: אתר הרשמי של אבי צדקי, טכנאי מוצרי חשמל ב
 
 ## Best pages
 - https://avisherut.info/
+- https://avisherut.info/services/washing-machines/
+- https://avisherut.info/areas/kfar-saba/washing-machines/
 - https://avisherut.info/accessibility.html
 
 ## Sitemap

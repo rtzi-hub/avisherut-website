@@ -1,0 +1,54 @@
+# SEO fact registry
+
+Internal verification record. Not a public page.
+
+Checked on 27 September 2026. Production domain: `https://avisherut.info/`.
+
+This file may still be requested directly on GitHub Pages. `robots.txt` disallows `/docs/` so it should not be crawled. It is not in the sitemap.
+
+Two pages that repeat the same wording are not treated as independent sources. Directory "about" blurbs that resemble the legacy site are marked as possibly shared origin.
+
+| Fact | Value | Source 1 | Source 2 | Status | Allowed Public Wording |
+|---|---|---|---|---|---|
+| Canonical business name | אבי צדקי – שירות למוצרי חשמל | Current site title and H1 (`index.html`) | Google Maps listing title, 27 Sep 2026: "אבי צדקי - שירות למוצרי חשמל", website field `avisherut.info` | VERIFIED | Use the current site name. Maps uses a hyphen; the site title uses an en dash. |
+| Person name | אבי צדקי | Current site | Google Maps listing and B144 profile "אבי (צדקי)- שירות למוצרי חשמל" | VERIFIED | אבי צדקי |
+| Canonical phone | 052-2230741 / +972-52-2230741 | Current site `tel:0522230741` and visible number | Google Maps phone button "052-223-0741"; also B144 and Easy | VERIFIED | 052-2230741 and `tel:0522230741` / `+972522230741` |
+| D.co.il displayed phone | 072-3210760 | D.co.il listing `35963680` | Conflicts with the phone on the site, Maps, B144, and Easy | DO_NOT_USE | Do not publish 072-3210760. |
+| WhatsApp | `https://wa.me/972522230741` | Current site WhatsApp links | B144 "ווטסאפ לעסק 052-2230741" | VERIFIED | WhatsApp link to 972522230741 |
+| Canonical site URL | https://avisherut.info/ | `CNAME`, canonical tag | Google Maps website link `avisherut.info` | VERIFIED | https://avisherut.info/ |
+| Base locality | הוד השרון | Current site title and Hod Hasharon line | Google Maps address "הוד השרון"; B144 and Easy also place the listing there | VERIFIED | העסק רשום בהוד השרון |
+| Street | אסירי ציון, הוד השרון | Google Maps address "Asirey Zion, הוד השרון, 4501802" | Easy and D.co.il: "אסירי ציון 18, הוד השרון". Legacy site `avi-sherut.co.il` shows the same street and number. | VERIFIED_WITH_LIMITATION | Do not print the street or house number on new pages. The current production site does not show it, and it is not confirmed that customers may visit. |
+| Customers may visit the address | Unknown | Current site describes service at the customer's home and does not publish a visit address | Directories publish a street address, without a confirmed reception policy | NEEDS_OWNER_VERIFICATION | Omit. Do not invite customers to an address. |
+| Postal code | 4501802 versus 45287 | Google Maps and B144: 4501802 | Easy: 45287 | CONFLICT | Do not publish a postal code. |
+| Map pin | 32.149961, 34.8838788 | Google Maps place URL, 27 Sep 2026 | Not repeated on the current site | VERIFIED_WITH_LIMITATION | Do not publish coordinates. |
+| Business hours | Sources disagree | Google Maps, 27 Sep 2026: Sunday–Thursday 08:30–18:00. Friday and Saturday were shown closed, labeled שמחת תורה, with a note that hours may change. | Easy: Sunday–Thursday 08:30–19:30, Friday and Saturday closed. D.co.il: Sunday–Thursday 08:30–19:00. Legacy site: 08:00–20:00. | CONFLICT | Do not publish hours. |
+| Washing machines, dryers, dishwashers, ovens | These four appliance groups | Current site service cards and FAQ | B144 specialties and D.co.il service line: washing machines and dryers, dishwashers, cooking and baking ovens. Maps category names washers and dryers only, and does not contradict the other two. | VERIFIED | תיקון מכונות כביסה, מייבשים, מדיחים ותנורים |
+| Washer symptoms already published | לא מרוקנת מים, לא סוחטת, נזילה, רעש חריג, בעיית חימום | Current site washing-machine card | No second source lists this exact symptom set | VERIFIED_WITH_LIMITATION | These are cases a customer can describe. Do not call them the most common faults and do not name parts. |
+| Home visit | Service at the customer's home | Current site: "תיקון עד הבית" and "הגעה עד הבית" | D.co.il attribute "מגיעים עד הבית" | VERIFIED | השירות עד הבית |
+| Listed service cities | הוד השרון, כפר סבא, רעננה, הרצליה, רמת השרון | Current site `areaServed` | B144 service-area list and D.co.il service-area list, same five cities | VERIFIED_WITH_LIMITATION | These five names may be stated as listed service areas. Add "לפי זמינות" because that is what the current FAQ says. |
+| Kfar Saba spelling | כפר סבא | Current site schema and B144 | Hebrew Wikipedia title "כפר סבא"; D.co.il uses the same spelling | VERIFIED | כפר סבא |
+| Neighborhoods inside Kfar Saba | None confirmed as served | No neighborhood list on the site, Maps, B144, or D.co.il | — | NEEDS_OWNER_VERIFICATION | Do not name neighborhoods or streets in Kfar Saba. |
+| Moshavim in Drom Hasharon | Names such as ירקונה, גני עם, נווה ימין, אלישמע | Legacy site says "אזור השרון והמושבים" with no names | No named moshav on B144, D.co.il, or the current site | NEEDS_OWNER_VERIFICATION | Do not name moshavim. Do not create moshav pages. |
+| Published process | 1. Short contact: appliance + symptom. 2. Visit and diagnosis. 3. Repair only after approval. 4. Final check. Price is given before the repair. Contact can be phone or WhatsApp. | Current site "איך זה עובד?" and the price FAQ | Reviews on B144 and D.co.il show phone guidance and at least one home visit, but they do not confirm every step | VERIFIED_WITH_LIMITATION | Repeat only this published sequence. Do not add photo diagnosis, a response-time promise, or same-day service. |
+| Sending a photo or model on WhatsApp | Not stated | Current WhatsApp text asks for a visit and a fault description. The form has optional device and fault fields. | No second source says customers should send a photo | NEEDS_OWNER_VERIFICATION | Do not claim that a photo is accepted as a method. A customer may describe the machine and the symptom. |
+| Numeric prices, visit fee, diagnostic fee | None found | Current site says price is given in advance and repair waits for approval. No amount. | No amount on Maps, B144, Easy, or D.co.il | NEEDS_OWNER_VERIFICATION | "לפני תיקון: אבחון, הסבר ומחיר. התיקון מתבצע אחרי אישור." No ranges and no fee amounts. |
+| Warranty terms | Unknown | Current site has no warranty statement | D.co.il has checkboxes "אחריות לשירות" and "אחריות לחלפים" with no duration. Legacy wording is ambiguous. | NEEDS_OWNER_VERIFICATION | Omit any warranty section. |
+| 35 years of experience | Figcaption on the current homepage | Homepage figcaption only | Legacy about page says "כ-20 שנות ניסיון" | CONFLICT | Do not use a year count on new pages. Homepage figcaption was left unchanged. |
+| Crystal national technical-manager title | "מנהל טכני ארצי של חברת קריסטל" | Legacy `avi-sherut.co.il` about page only | D.co.il about text uses a different title and does not confirm this one | DO_NOT_USE | Omit. |
+| Brother national service-manager title | "מנהל שירות ארצי של חברת Brother" | Legacy about page only | No second source | DO_NOT_USE | Omit. |
+| Instructor or trainer role | Legacy: certifies technicians and advises them. D.co.il: "מדריך בכיר במכללה לטכנאי שירות". | Legacy about page | D.co.il about blurb | CONFLICT | Omit. The titles and organizations do not match. |
+| Brands repaired, including Bosch, Siemens, Miele, Crystal | Named on the legacy about page and, in a shorter example list, on the D.co.il about text | Legacy site | D.co.il about text. Current site and the Maps category do not name brands. No current authorization document was found. | NEEDS_OWNER_VERIFICATION | Do not name brands. Do not write "מורשה", "יבואן", or "כל המותגים". |
+| Same-day service or arrival within hours | Not an offered term | Current site does not say this | Easy "מענה: כחצי שעה" is a directory response figure, not a published promise. One 2016 review mentioned a single short visit. | DO_NOT_USE | Do not write "באותו היום", "תוך שעות", or "מענה תוך חצי שעה". |
+| English-language service | Directory attributes only | Easy tag "שירות באנגלית" | D.co.il "שפות שירות נוספות: אנגלית". Absent from the current site and from the Maps panel reviewed. | NEEDS_OWNER_VERIFICATION | Do not advertise English-speaking service. Do not publish `/en/` pages. |
+| Review count and rating | Counts disagree | Google Maps: 5.0 from 5 reviews | B144: 5.0 from 6 verified raters. D.co.il: 9 reviews. Easy: 20 reviews and score 8.9. | CONFLICT | Do not publish a rating, a review count, or review quotes. |
+| Email | avisherut@gmail.com | Legacy site | Easy listing. Not shown on the current site or in the Maps panel reviewed. | NEEDS_OWNER_VERIFICATION | Do not publish. |
+| Landline | 09-7407555 | Legacy site only | Not on the current site, Maps, B144, or Easy | DO_NOT_USE | Do not publish. |
+| Accessibility contact name | רון צדקי | `accessibility.html` only | No second source checked | NEEDS_OWNER_VERIFICATION | Leave the existing accessibility page as it is. Do not copy the name onto new pages. |
+| Legacy 10% website discount | "10% הנחה למגיעים דרך האתר" | Legacy homepage only | Not on the current site | DO_NOT_USE | Omit. |
+| Installation, safety systems, original parts | Directory or legacy marketing lines | D.co.il category checkboxes and about text | Legacy about text for original parts. Not on the current site. | NEEDS_OWNER_VERIFICATION | Omit. |
+| Photograph `assets/img/avi.jpg` | Portrait used on the homepage | Homepage alt: "אבי צדקי, טכנאי מוצרי חשמל". File is 1305×1263. | No independent identification of the photograph | VERIFIED_WITH_LIMITATION | Reuse the existing alt. Do not describe an action in the photo. |
+| Analytics | No GA4, gtag, or other measurement ID in the repository | Repository search | Production homepage source matches the repository | VERIFIED | Do not invent a measurement ID. |
+| Schema type `ApplianceRepair` | Not a Schema.org type | `https://schema.org/ApplianceRepair` returned 404 on 27 Sep 2026 | Google local-business documentation uses `LocalBusiness` and its real subtypes | VERIFIED | Replace the type. Do not keep `ApplianceRepair`. |
+| Favicon file `favicon.png` | Missing | Not in the repository | Production `HEAD` returned 404 | VERIFIED | Point links at the real icon files. |
+| Manifest icons | `android-chrome-192x192.png` and `android-chrome-512x512.png` were missing and returned 404 | Repository listing and production `HEAD` | Manifest referenced both files and no HTML page linked the manifest | VERIFIED | Icons may be generated from the existing logo. Link the manifest. |
+| Root `styles.css` and root `a11y.js` | Not referenced by HTML. Root JS matches `assets/a11y.js`. Root CSS does not match `assets/styles.css`. Both URLs return 200 in production. | Repository references and hashes | Production `HEAD` | VERIFIED_WITH_LIMITATION | Do not delete. They are public even though the HTML does not use them. |

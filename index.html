@@ -1,10 +1,6 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
-  
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0B4C8C" />
@@ -29,7 +25,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800;900&display=swap" rel="stylesheet">
 
-  <link rel="icon" href="favicon.ico" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="stylesheet" href="assets/styles.css" />
   <script defer src="assets/a11y.js"></script>
 
@@ -37,10 +37,16 @@
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
-    "@type":"ApplianceRepair",
+    "@type":"LocalBusiness",
+    "@id":"https://avisherut.info/#business",
     "name":"אבי צדקי - שירות למוצרי חשמל",
     "telephone":"+972522230741",
     "url":"https://avisherut.info/",
+    "sameAs":[
+      "https://maps.google.com/?cid=217656120142298216",
+      "https://www.b144.co.il/b144_sip/481404134470655D4C1606114770625948/",
+      "https://easy.co.il/page/3396589"
+    ],
     "logo":"https://avisherut.info/assets/img/logo.png",
     "areaServed":["הוד השרון","כפר סבא","רעננה","הרצליה","רמת השרון","השרון"],
     "description":"תיקון מכונות כביסה, מייבשים, מדיחים ותנורים באזור השרון. תיאום מהיר, מחיר הוגן ושקיפות מלאה."
@@ -166,6 +172,7 @@
           <article class="card">
             <h3>מכונות כביסה</h3>
             <p>לא סוחטת, לא מרוקנת מים, נזילה, רעש חריג, בעיית חימום.</p>
+            <p class="cardMore"><a href="/services/washing-machines/">לפרטים על תיקון מכונות כביסה</a></p>
             <div class="miniCta" role="group" aria-label="פעולות מהירות מכונות כביסה">
               <a class="btn dark" href="tel:0522230741">לחיוג</a>
               <a class="btn" href="#contact">השארת פרטים</a>

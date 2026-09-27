@@ -1,0 +1,15 @@
+# GitHub Pages uses Jekyll 3 for this legacy site. In Jekyll 3, exclude
+# replaces the default list, so the defaults are repeated here.
+exclude:
+  - docs
+  - scripts
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
