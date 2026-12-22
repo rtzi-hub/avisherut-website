@@ -306,6 +306,7 @@ body:not(.high-contrast) .band{ --btn-bg:#FFFFFF; --btn-ink:var(--navy); }
 .quotes{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap:1.5rem 2.5rem; margin-block:1.75rem; padding:0; list-style:none; }
 .quotes figure{ block-size:100%; align-content:space-between; padding-block-start:1rem; border-block-start:3px solid var(--amber); }
 .quotes figcaption span{ color:var(--ink-soft); }
+.caseQuote{ margin:1rem 0; padding-inline-start:1rem; border-inline-start:3px solid var(--amber); font-weight:600; }
 .moreReviews{ margin-block-end:.85rem; }
 
 /* Short cards: two per row on phones */
