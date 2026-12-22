@@ -6,7 +6,9 @@ from __future__ import annotations
 import json
 import re
 import sys
+from html import unescape
 from html.parser import HTMLParser
+from itertools import combinations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,22 +20,21 @@ ALLOWED_TYPES = {
     "Service",
     "City",
     "LocalBusiness",
+    "HomeAndConstructionBusiness",
     "FAQPage",
     "Question",
     "Answer",
     "Person",
     "ImageObject",
 }
-BANNED_ON_NEW_PAGES = [
-    "35 שנות",
+# Claims the owner has not confirmed (docs/seo-fact-registry.md). Checked on every page.
+# "35 שנות" and the ten brand names were confirmed on 22 December 2026.
+BANNED_CLAIMS = [
     "מורשה",
     "אחריות",
-    "Bosch",
-    "Miele",
-    "Siemens",
-    "בוש",
-    "מילה",
-    "סימנס",
+    "חלקי חילוף מקוריים",
+    "חלפים מקוריים",
+    "כל המותגים",
     "קריסטל",
     "Crystal",
     "Brother",
@@ -46,6 +47,7 @@ BANNED_ON_NEW_PAGES = [
     "המוביל",
     "הטוב ביותר",
     "מומחה",
+    "aggregateRating",
 ]
 PROTECTED = {
     "index.html": {
@@ -54,18 +56,22 @@ PROTECTED = {
         "canonical": "https://avisherut.info/",
     }
 }
-EXPECTED_CANONICAL = {
-    "index.html": "https://avisherut.info/",
-    "accessibility.html": "https://avisherut.info/accessibility.html",
-    "services/washing-machines/index.html": "https://avisherut.info/services/washing-machines/",
-    "areas/kfar-saba/washing-machines/index.html": "https://avisherut.info/areas/kfar-saba/washing-machines/",
-}
+SITE = "https://avisherut.info"
 SITEMAP_FILES = {
-    "https://avisherut.info/": "index.html",
-    "https://avisherut.info/accessibility.html": "accessibility.html",
-    "https://avisherut.info/services/washing-machines/": "services/washing-machines/index.html",
-    "https://avisherut.info/areas/kfar-saba/washing-machines/": "areas/kfar-saba/washing-machines/index.html",
+    f"{SITE}/": "index.html",
+    f"{SITE}/accessibility.html": "accessibility.html",
+    f"{SITE}/services/washing-machines/": "services/washing-machines/index.html",
+    f"{SITE}/services/dryers/": "services/dryers/index.html",
+    f"{SITE}/services/dishwashers/": "services/dishwashers/index.html",
+    f"{SITE}/services/ovens/": "services/ovens/index.html",
+    f"{SITE}/areas/kfar-saba/": "areas/kfar-saba/index.html",
+    f"{SITE}/areas/raanana/": "areas/raanana/index.html",
+    f"{SITE}/areas/herzliya/": "areas/herzliya/index.html",
+    f"{SITE}/areas/ramat-hasharon/": "areas/ramat-hasharon/index.html",
+    f"{SITE}/areas/kfar-saba/washing-machines/": "areas/kfar-saba/washing-machines/index.html",
 }
+EXPECTED_CANONICAL = {name: url for url, name in SITEMAP_FILES.items()}
+MAX_SIMILARITY = 0.45
 
 
 class PageParser(HTMLParser):
@@ -214,9 +220,26 @@ def walk_types(node, found: list[str]) -> None:
             walk_types(item, found)
 
 
+def faq_mismatches(data, source: str) -> list[str]:
+    """FAQPage markup must repeat the visible questions and answers exactly."""
+    visible = [
+        (unescape(q), unescape(a))
+        for q, a in re.findall(r"<summary>(.*?)</summary>\s*<p>(.*?)</p>", source, flags=re.S)
+    ]
+    nodes = data.get("@graph", [data]) if isinstance(data, dict) else []
+    marked = [
+        (item["name"], item["acceptedAnswer"]["text"])
+        for node in nodes
+        if node.get("@type") == "FAQPage"
+        for item in node["mainEntity"]
+    ]
+    return [] if marked == visible else ["FAQPage markup differs from the visible FAQ"]
+
+
 def main() -> int:
     failures: list[str] = []
     pages: dict[str, PageParser] = {}
+    footers: dict[str, list[str]] = {}
 
     for path in html_files():
         parser = PageParser()
@@ -249,11 +272,15 @@ def main() -> int:
             if parser.canonical != protected["canonical"]:
                 failures.append(f"{name}: homepage canonical changed")
 
-        if name != "index.html" and name != "accessibility.html":
-            visible = re.sub(r"<!--.*?-->", " ", path.read_text(encoding="utf-8"), flags=re.S)
-            for phrase in BANNED_ON_NEW_PAGES:
-                if phrase in visible:
-                    failures.append(f"{name}: banned unverified phrase {phrase!r}")
+        source = path.read_text(encoding="utf-8")
+        visible = re.sub(r"<!--.*?-->", " ", source, flags=re.S)
+        for phrase in BANNED_CLAIMS:
+            if phrase in visible:
+                failures.append(f"{name}: banned unverified phrase {phrase!r}")
+
+        if '<html lang="he" dir="rtl">' not in source:
+            failures.append(f"{name}: missing lang=he dir=rtl")
+        footers.setdefault("".join(re.findall(r"<footer.*?</footer>", source, flags=re.S)), []).append(name)
 
         for blob in parser.jsonld:
             try:
@@ -265,6 +292,7 @@ def main() -> int:
             walk_types(data, types)
             if not types:
                 failures.append(f"{name}: JSON-LD has no @type")
+            failures.extend(f"{name}: {problem}" for problem in faq_mismatches(data, source))
             for schema_type in types:
                 if schema_type not in ALLOWED_TYPES:
                     failures.append(f"{name}: disallowed schema type {schema_type}")
@@ -335,16 +363,20 @@ def main() -> int:
         if name != "index.html" and name not in linked:
             failures.append(f"{name}: orphan page")
 
-    commercial = [
-        "services/washing-machines/index.html",
-        "areas/kfar-saba/washing-machines/index.html",
-    ]
-    if all(item in pages for item in commercial):
-        sets = [shingles(" ".join(pages[item].main_parts)) for item in commercial]
-        score = jaccard(sets[0], sets[1])
-        print(f"similarity main-content jaccard={score:.3f}")
-        if score > 0.45:
-            failures.append(f"commercial pages too similar: jaccard {score:.3f}")
+    if len(footers) != 1:
+        failures.append(f"footer hub differs between pages: {list(footers.values())}")
+
+    sets = {
+        name: shingles(" ".join(parser.main_parts))
+        for name, parser in pages.items()
+        if name.startswith(("services/", "areas/"))
+    }
+    scores = [(jaccard(sets[a], sets[b]), a, b) for a, b in combinations(sorted(sets), 2)]
+    score, first, second = max(scores)
+    print(f"highest main-content similarity jaccard={score:.3f} ({first} / {second})")
+    for score, first, second in scores:
+        if score > MAX_SIMILARITY:
+            failures.append(f"commercial pages too similar: {first} / {second} jaccard {score:.3f}")
 
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     locs = re.findall(r"<loc>(.*?)</loc>", sitemap)
@@ -376,6 +408,9 @@ def main() -> int:
         "assets/a11y.js",
         "assets/img/logo.png",
         "assets/img/avi.jpg",
+        "assets/img/share.jpg",
+        "assets/fonts/heebo-hebrew.woff2",
+        "assets/fonts/heebo-latin.woff2",
     ):
         if not (ROOT / asset).is_file():
             failures.append(f"missing asset {asset}")

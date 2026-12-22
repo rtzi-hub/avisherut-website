@@ -2,7 +2,7 @@
 
 Internal verification record. Not a public page.
 
-Checked on 27 September 2026. Production domain: `https://avisherut.info/`.
+Checked on 27 September 2026. Owner confirmations and error codes added on 22 December 2026. Production domain: `https://avisherut.info/`.
 
 This file may still be requested directly on GitHub Pages. `robots.txt` disallows `/docs/` so it should not be crawled. It is not in the sitemap.
 
@@ -32,23 +32,40 @@ Two pages that repeat the same wording are not treated as independent sources. D
 | Published process | 1. Short contact: appliance + symptom. 2. Visit and diagnosis. 3. Repair only after approval. 4. Final check. Price is given before the repair. Contact can be phone or WhatsApp. | Current site "איך זה עובד?" and the price FAQ | Reviews on B144 and D.co.il show phone guidance and at least one home visit, but they do not confirm every step | VERIFIED_WITH_LIMITATION | Repeat only this published sequence. Do not add photo diagnosis, a response-time promise, or same-day service. |
 | Sending a photo or model on WhatsApp | Not stated | Current WhatsApp text asks for a visit and a fault description. The form has optional device and fault fields. | No second source says customers should send a photo | NEEDS_OWNER_VERIFICATION | Do not claim that a photo is accepted as a method. A customer may describe the machine and the symptom. |
 | Numeric prices, visit fee, diagnostic fee | None found | Current site says price is given in advance and repair waits for approval. No amount. | No amount on Maps, B144, Easy, or D.co.il | NEEDS_OWNER_VERIFICATION | "לפני תיקון: אבחון, הסבר ומחיר. התיקון מתבצע אחרי אישור." No ranges and no fee amounts. |
-| Warranty terms | Unknown | Current site has no warranty statement | D.co.il has checkboxes "אחריות לשירות" and "אחריות לחלפים" with no duration. Legacy wording is ambiguous. | NEEDS_OWNER_VERIFICATION | Omit any warranty section. |
-| 35 years of experience | Figcaption on the current homepage | Homepage figcaption only | Legacy about page says "כ-20 שנות ניסיון" | CONFLICT | Do not use a year count on new pages. Homepage figcaption was left unchanged. |
+| Warranty terms | Unknown | The owner was asked on 22 December 2026 and did not confirm a full warranty | D.co.il has checkboxes "אחריות לשירות" and "אחריות לחלפים" with no duration. Legacy wording is ambiguous. | NEEDS_OWNER_VERIFICATION | Omit any warranty claim. `scripts/validate-seo.py` blocks the word. |
+| 35 years of experience | 35 שנות ניסיון | Confirmed by the site owner on 22 December 2026 | Homepage figcaption. The legacy about page says "כ-20 שנות ניסיון" and is out of date. | VERIFIED | 35 שנות ניסיון, on any page. |
 | Crystal national technical-manager title | "מנהל טכני ארצי של חברת קריסטל" | Legacy `avi-sherut.co.il` about page only | D.co.il about text uses a different title and does not confirm this one | DO_NOT_USE | Omit. |
 | Brother national service-manager title | "מנהל שירות ארצי של חברת Brother" | Legacy about page only | No second source | DO_NOT_USE | Omit. |
 | Instructor or trainer role | Legacy: certifies technicians and advises them. D.co.il: "מדריך בכיר במכללה לטכנאי שירות". | Legacy about page | D.co.il about blurb | CONFLICT | Omit. The titles and organizations do not match. |
-| Brands repaired, including Bosch, Siemens, Miele, Crystal | Named on the legacy about page and, in a shorter example list, on the D.co.il about text | Legacy site | D.co.il about text. Current site and the Maps category do not name brands. No current authorization document was found. | NEEDS_OWNER_VERIFICATION | Do not name brands. Do not write "מורשה", "יבואן", or "כל המותגים". |
+| Brands repaired | Bosch, Siemens, Miele, AEG, LG, Samsung, Whirlpool, Constructa, Beko, Electrolux | Confirmed by the site owner on 22 December 2026 | — | VERIFIED | These ten names as text, with "שירות עצמאי, לא מטעם היצרנים". Do not add other brands. Do not write "מורשה", "יבואן", or "כל המותגים". |
 | Same-day service or arrival within hours | Not an offered term | Current site does not say this | Easy "מענה: כחצי שעה" is a directory response figure, not a published promise. One 2016 review mentioned a single short visit. | DO_NOT_USE | Do not write "באותו היום", "תוך שעות", or "מענה תוך חצי שעה". |
 | English-language service | Directory attributes only | Easy tag "שירות באנגלית" | D.co.il "שפות שירות נוספות: אנגלית". Absent from the current site and from the Maps panel reviewed. | NEEDS_OWNER_VERIFICATION | Do not advertise English-speaking service. Do not publish `/en/` pages. |
-| Review count and rating | Counts disagree | Google Maps: 5.0 from 5 reviews | B144: 5.0 from 6 verified raters. D.co.il: 9 reviews. Easy: 20 reviews and score 8.9. | CONFLICT | Do not publish a rating, a review count, or review quotes. |
+| Review count and rating | Counts disagree | Google Maps: 5.0 from 5 reviews | B144: 5.0 from 6 verified raters. D.co.il: 9 reviews. Easy: 20 reviews and score 8.9. | CONFLICT | Do not publish a rating, a review count, or review quotes. Linking to the Google Maps, B144 and Easy listings is fine. Quotes need the real text, name and source. |
 | Email | avisherut@gmail.com | Legacy site | Easy listing. Not shown on the current site or in the Maps panel reviewed. | NEEDS_OWNER_VERIFICATION | Do not publish. |
 | Landline | 09-7407555 | Legacy site only | Not on the current site, Maps, B144, or Easy | DO_NOT_USE | Do not publish. |
 | Accessibility contact name | רון צדקי | `accessibility.html` only | No second source checked | NEEDS_OWNER_VERIFICATION | Leave the existing accessibility page as it is. Do not copy the name onto new pages. |
 | Legacy 10% website discount | "10% הנחה למגיעים דרך האתר" | Legacy homepage only | Not on the current site | DO_NOT_USE | Omit. |
-| Installation, safety systems, original parts | Directory or legacy marketing lines | D.co.il category checkboxes and about text | Legacy about text for original parts. Not on the current site. | NEEDS_OWNER_VERIFICATION | Omit. |
+| Installation, safety systems, original parts | Directory or legacy marketing lines | D.co.il category checkboxes and about text | Legacy about text for original parts. The owner was asked about original parts on 22 December 2026 and did not confirm. | NEEDS_OWNER_VERIFICATION | Omit. |
 | Photograph `assets/img/avi.jpg` | Portrait used on the homepage | Homepage alt: "אבי צדקי, טכנאי מוצרי חשמל". File is 1305×1263. | No independent identification of the photograph | VERIFIED_WITH_LIMITATION | Reuse the existing alt. Do not describe an action in the photo. |
 | Analytics | No GA4, gtag, or other measurement ID in the repository | Repository search | Production homepage source matches the repository | VERIFIED | Do not invent a measurement ID. |
 | Schema type `ApplianceRepair` | Not a Schema.org type | `https://schema.org/ApplianceRepair` returned 404 on 27 Sep 2026 | Google local-business documentation uses `LocalBusiness` and its real subtypes | VERIFIED | Replace the type. Do not keep `ApplianceRepair`. |
 | Favicon file `favicon.png` | Missing | Not in the repository | Production `HEAD` returned 404 | VERIFIED | Point links at the real icon files. |
 | Manifest icons | `android-chrome-192x192.png` and `android-chrome-512x512.png` were missing and returned 404 | Repository listing and production `HEAD` | Manifest referenced both files and no HTML page linked the manifest | VERIFIED | Icons may be generated from the existing logo. Link the manifest. |
 | Root `styles.css` and root `a11y.js` | Not referenced by HTML. Root JS matches `assets/a11y.js`. Root CSS does not match `assets/styles.css`. Both URLs return 200 in production. | Repository references and hashes | Production `HEAD` | VERIFIED_WITH_LIMITATION | Do not delete. They are public even though the HTML does not use them. |
+
+## Error codes
+
+Taken from search summaries of the manufacturers' own support pages on 22 December 2026. Codes vary by model, and every code list on the site says so. Do not add a code without a manufacturer source.
+
+| Codes on the site | Manufacturer source |
+|---|---|
+| LG washers: OE, IE, UE, dE | https://www.lg.com/us/support/help-library/lg-front-load-washer-error-code-list--20153792986252 |
+| Samsung washers: 4C/4E, 5C/5E, Ub/UE | https://www.samsung.com/sg/support/home-appliances/check-out-the-information-codes-on-my-washing-machine/ |
+| AEG and Electrolux washers: E10, E20, E40 | https://support.aeg.co.uk/support-articles/article/washing-machine-displays-an-error-code-how-to-fix-it |
+| Miele washers: F10, F11, F138 | https://www.miele.co.uk/support/customer-assistance/washing_machine-1243/all/fault_f138-93194421131 |
+| Samsung dryers: 5C, dC, NC, HC/HE | https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/ |
+| Bosch dishwashers: E15, E24, E25 | https://www.bosch-home.com/us/en/c/spotlight/blta5a02e4f244618c3/owner-support/error-codes/dishwashers |
+| AEG and Electrolux dishwashers: i10, i20, i30 | https://support.aeg.co.uk/support-articles/article/dishwasher-displays-an-error-code-how-to-fix-it |
+| Samsung ovens: C-20, C-21, C-F0 | https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-oven/ |
+
+Samsung dC on washers is left out: it means a door error on some models and an unbalanced load on others.

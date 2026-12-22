@@ -6,31 +6,27 @@ This note is internal. It is not linked from the public pages and it is not in t
 
 GitHub Pages for this repository is a legacy Jekyll build from the repository root (`build_type: legacy`, source path `/`, no `.nojekyll`). Jekyll publishes ordinary folders. `robots.txt` `Disallow` does not remove a file from that output. `_config.yml` excludes `docs/` and `scripts/`. In Jekyll 3, `exclude` replaces the default list, so those defaults are repeated in the file.
 
-## Published in this change
+## Published pages
 
 | URL | Role |
 |---|---|
-| `https://avisherut.info/` | Existing Hod Hasharon homepage. Title, H1, canonical, and main positioning stay as they were. |
-| `https://avisherut.info/services/washing-machines/` | Service page for washing-machine repair. It does not retarget the homepage's Hod Hasharon title. |
-| `https://avisherut.info/areas/kfar-saba/washing-machines/` | First city page. Kfar Saba is a listed service area. |
-| `https://avisherut.info/accessibility.html` | Existing accessibility statement. |
+| `/` | Homepage and the Hod Hasharon page. Title, H1 and canonical are protected by the validator. |
+| `/services/washing-machines/`, `/services/dryers/`, `/services/dishwashers/`, `/services/ovens/` | One page per appliance: symptoms, safe checks, error codes, FAQ. |
+| `/areas/kfar-saba/` | All appliances in Kfar Saba. Subject: what is urgent and what can wait. |
+| `/areas/raanana/` | Subject: preparing for the visit. |
+| `/areas/herzliya/` | Subject: repair or replace. |
+| `/areas/ramat-hasharon/` | Subject: built-in appliances. |
+| `/areas/kfar-saba/washing-machines/` | Washing machines in Kfar Saba only. Child of `/areas/kfar-saba/`, which links here for washers so the two do not compete. |
+| `/accessibility.html` | Accessibility statement. |
+
+Each city page has its own subject because no city-specific facts are confirmed. Real jobs, photos or customer quotes per city would strengthen them.
 
 ## Future URLs — do not create until the registry allows the claims
 
 ```text
 /about-avi-zidki/
-/services/dryers/
-/services/dishwashers/
-/services/ovens/
-/areas/kfar-saba/
-/areas/raanana/
-/areas/herzliya/
-/areas/ramat-hasharon/
 /areas/drom-hasharon/
-/brands/crystal/
-/brands/bosch/
-/brands/siemens/
-/brands/miele/
+/brands/...
 /guides/
 /en/
 /en/hod-hasharon/washing-machine-repair/
@@ -50,19 +46,15 @@ Each new indexable page includes:
 - a self-canonical on `https://avisherut.info/.../`
 - Open Graph title, description, and URL
 - visible breadcrumbs and `BreadcrumbList`
-- `LocalBusiness` only with verified fields (no address, hours, rating, or geo until those facts are cleared)
-- phone `tel:0522230741` and WhatsApp `https://wa.me/972522230741`
+- `HomeAndConstructionBusiness` (a `LocalBusiness` subtype) only with verified fields (no address, hours, rating, or geo until those facts are cleared)
+- phone `tel:+972522230741` and WhatsApp `https://wa.me/972522230741`
 - crawlable `<a href>` links
-- the existing accessibility widget and mobile call bar
+- the shared header, footer hub, accessibility toolbar and mobile call bar. There is no build step, so a change to one must be copied to every page; the validator fails if the footers differ
 - root-absolute asset paths (`/assets/...`, `/favicon.ico`)
 
 Breadcrumbs may link only to URLs that exist. There is no `/services/` or `/areas/` hub yet, so those crumbs are not used.
 
-City pages must not be produced by swapping the city name. `scripts/validate-seo.py` compares the `main` text of commercial pages and fails when the distinctive wording is too similar.
-
-## Homepage links
-
-The washing-machine card links to `/services/washing-machines/`. The call buttons on that card stay. The service page links to the Kfar Saba page. Other appliance cards stay as they are until those pages exist.
+City pages must not be produced by swapping the city name. `scripts/validate-seo.py` compares the `main` text of every pair of service and city pages and fails when the distinctive wording is too similar.
 
 ## Analytics
 
@@ -80,11 +72,11 @@ Until then, do not put analytics code in production HTML.
 
 ## Search Console
 
-No export is in the repository. Homepage title, H1, canonical, and Hod Hasharon positioning were not rewritten for that reason.
+No export is in the repository. Homepage title, H1 and canonical were kept for that reason.
 
 ## Structured data
 
-`ApplianceRepair` is not a Schema.org type (the type URL returned 404). `LocalBusiness` is a valid Schema.org type. Every `LocalBusiness` node uses `@id` `https://avisherut.info/#business`.
+`ApplianceRepair` is not a Schema.org type (the type URL returned 404). `LocalBusiness` is a valid Schema.org type. The site uses its subtype `HomeAndConstructionBusiness`. Every business node uses `@id` `https://avisherut.info/#business`.
 
 That markup is not eligible for Google’s Local Business rich result. Google’s documentation requires a physical `address`, and the customer-facing address is unresolved. No address is published to chase that rich result.
 
