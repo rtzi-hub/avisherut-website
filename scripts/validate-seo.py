@@ -68,6 +68,7 @@ SITEMAP_FILES = {
     f"{SITE}/areas/raanana/": "areas/raanana/index.html",
     f"{SITE}/areas/herzliya/": "areas/herzliya/index.html",
     f"{SITE}/areas/ramat-hasharon/": "areas/ramat-hasharon/index.html",
+    f"{SITE}/areas/hod-hasharon/washing-machines/": "areas/hod-hasharon/washing-machines/index.html",
     f"{SITE}/areas/kfar-saba/washing-machines/": "areas/kfar-saba/washing-machines/index.html",
 }
 EXPECTED_CANONICAL = {name: url for url, name in SITEMAP_FILES.items()}
