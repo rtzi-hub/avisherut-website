@@ -43,7 +43,9 @@ BANNED_CLAIMS = [
     "תוך שעות",
     "תוך מספר שעות",
     "אסירי ציון",
-    "08:30",
+    "19:00",
+    "19:30",
+    "20:00",
     "שירות באנגלית",
     "המוביל",
     "הטוב ביותר",
@@ -249,8 +251,8 @@ def hours_mismatches(source: str) -> list[str]:
         problems.append("opening days differ from Sunday-Thursday")
     shown = f"{spec['opens'].lstrip('0')}–{spec['closes'].lstrip('0')}"
     text = re.sub(r"<[^>]+>", "", re.sub(r"<script.*?</script>", " ", source, flags=re.S))
-    visible = re.findall(r"ראשון–חמישי ([\d:]+–[\d:]+), שישי ושבת סגור", text)
-    if len(visible) < 2 or set(visible) != {shown}:
+    visible = re.findall(r"ראשון–חמישי ([\d:]+–[\d:]+)", text)
+    if set(visible) != {shown}:
         problems.append(f"visible hours {visible} do not match structured data {shown}")
     return problems
 

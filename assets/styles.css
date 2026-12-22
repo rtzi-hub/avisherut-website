@@ -382,6 +382,7 @@ textarea{ min-block-size:7rem; resize:vertical; }
 .footer h2{ font-size:var(--text-l); color:var(--hero-ink); margin-block-end:.5rem; }
 .footer ul{ padding:0; list-style:none; }
 .footer li a{ display:inline-block; padding-block:.55rem; }
+.footer li.small{ color:inherit; padding-block:.55rem; }
 .legal{ margin-block-start:2rem; padding-block-start:1rem; border-block-start:1px solid rgb(255 255 255 / .25); font-size:var(--text-s); }
 
 /* Accessibility toolbar */
