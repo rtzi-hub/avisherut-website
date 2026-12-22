@@ -5,6 +5,16 @@
   // iOS Safari only applies :active press styles when a touch listener exists
   document.addEventListener("touchstart", () => {}, { passive: true });
 
+  // ===== Call bar steps aside while the hero call buttons are fully visible =====
+  // The bottom margin is the bar's height, so the toolbar button never lands on them.
+  // Without this script the bar simply stays on screen.
+  const heroCta = qs(".hero .ctaRow");
+  if (heroCta && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      document.documentElement.classList.toggle("ctaInView", entry.intersectionRatio > 0.95);
+    }, { rootMargin: "0px 0px -76px 0px", threshold: [0, 0.96] }).observe(heroCta);
+  }
+
   // ===== Mobile menu: native <dialog>, so focus trap, Escape and backdrop are built in =====
   const menuBtn = qs(".menuBtn");
   const menu = qs("#mobileMenu");
