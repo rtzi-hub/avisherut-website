@@ -13,9 +13,14 @@
     });
     menu.addEventListener("close", () => menuBtn.setAttribute("aria-expanded", "false"));
     menu.addEventListener("click", (e) => {
-      // A click on the dialog element itself is a click on the backdrop
-      if (e.target === menu || e.target.closest("a, [data-close-modal]")) menu.close();
+      if (e.target.closest("a, [data-close-modal]")) menu.close();
     });
+    // closedby="any" in the HTML handles backdrop clicks; this covers browsers without it
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      menu.addEventListener("click", (e) => {
+        if (e.target === menu) menu.close();
+      });
+    }
   }
 
   // ===== WhatsApp lead form =====
