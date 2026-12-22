@@ -16,7 +16,7 @@ GitHub Pages for this repository is a legacy Jekyll build from the repository ro
 | `/areas/raanana/` | Subject: preparing for the visit. |
 | `/areas/herzliya/` | Subject: repair or replace. |
 | `/areas/ramat-hasharon/` | Subject: built-in appliances. |
-| `/areas/kfar-saba/washing-machines/` | Washing machines in Kfar Saba only. Child of `/areas/kfar-saba/`, which links here for washers so the two do not compete. |
+| `/areas/kfar-saba/washing-machines/` | Washing machines in Kfar Saba only. Search Console showed this as the top query (143 impressions, position 11.5, three months to 22 December 2026). Child of `/areas/kfar-saba/`, which links here for washers so the two do not compete. |
 | `/areas/hod-hasharon/washing-machines/` | Washing machines in Hod Hasharon. Subject: first steps in a flood, a real local case and what to ask a technician. The homepage stays the general Hod Hasharon page. |
 | `/accessibility.html` | Accessibility statement. |
 
