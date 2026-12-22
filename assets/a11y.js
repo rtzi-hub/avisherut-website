@@ -2,6 +2,9 @@
   const qs = (s, el = document) => el.querySelector(s);
   const qsa = (s, el = document) => Array.from(el.querySelectorAll(s));
 
+  // iOS Safari only applies :active press styles when a touch listener exists
+  document.addEventListener("touchstart", () => {}, { passive: true });
+
   // ===== Mobile menu: native <dialog>, so focus trap, Escape and backdrop are built in =====
   const menuBtn = qs(".menuBtn");
   const menu = qs("#mobileMenu");
