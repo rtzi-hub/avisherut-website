@@ -1,11 +1,21 @@
 # avisherut.info
-Short: אתר הרשמי של אבי צדקי, טכנאי מוצרי חשמל באזור השרון (הוד השרון, כפר סבא, רעננה והסביבה) - תיקון מכונות כביסה, מייבשים, מדיחים ותנורים עד הבית. תיאום מהיר, אבחון והסבר ברור, מחיר מראש ושקיפות מלאה – חייגו/וואטסאפ 052-2230741.
 
-## Best pages
-- https://avisherut.info/
-- https://avisherut.info/services/washing-machines/
-- https://avisherut.info/areas/kfar-saba/washing-machines/
-- https://avisherut.info/accessibility.html
+> האתר הרשמי של אבי צדקי, טכנאי מוצרי חשמל עם 35 שנות ניסיון. תיקון מכונות כביסה, מייבשים, מדיחים ותנורים עד הבית בהוד השרון, כפר סבא, רעננה, הרצליה ורמת השרון. מחיר מראש ותיקון רק אחרי אישור. טלפון ווואטסאפ: 052-2230741.
 
-## Sitemap
-- https://avisherut.info/sitemap.xml
+## שירותים
+- [תיקון מכונות כביסה](https://avisherut.info/services/washing-machines/)
+- [תיקון מייבשי כביסה](https://avisherut.info/services/dryers/)
+- [תיקון מדיחי כלים](https://avisherut.info/services/dishwashers/)
+- [תיקון תנורים](https://avisherut.info/services/ovens/)
+
+## אזורי שירות
+- [הוד השרון](https://avisherut.info/)
+- [כפר סבא](https://avisherut.info/areas/kfar-saba/)
+- [רעננה](https://avisherut.info/areas/raanana/)
+- [הרצליה](https://avisherut.info/areas/herzliya/)
+- [רמת השרון](https://avisherut.info/areas/ramat-hasharon/)
+- [מכונות כביסה בכפר סבא](https://avisherut.info/areas/kfar-saba/washing-machines/)
+
+## מידע נוסף
+- [הצהרת נגישות](https://avisherut.info/accessibility.html)
+- [Sitemap](https://avisherut.info/sitemap.xml)

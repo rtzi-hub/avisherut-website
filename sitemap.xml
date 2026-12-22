@@ -2,14 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://avisherut.info/</loc>
-  </url>
-  <url>
-    <loc>https://avisherut.info/accessibility.html</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://avisherut.info/services/washing-machines/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://avisherut.info/services/dryers/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://avisherut.info/services/dishwashers/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://avisherut.info/services/ovens/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://avisherut.info/areas/kfar-saba/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://avisherut.info/areas/raanana/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://avisherut.info/areas/herzliya/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://avisherut.info/areas/ramat-hasharon/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://avisherut.info/areas/kfar-saba/washing-machines/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://avisherut.info/accessibility.html</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>
