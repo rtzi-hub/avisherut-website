@@ -51,6 +51,13 @@
   --head-2:calc(clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem) * var(--fontScale));
   --head-1:calc(clamp(1.875rem, 1.3rem + 2.6vw, 3.25rem) * var(--fontScale));
 
+  /* Motion: ease-out for feedback, standard easing for navigation */
+  --t-control:160ms;
+  --t-disclosure:200ms;
+  --t-page:200ms;
+  --ease-out:cubic-bezier(.2,0,0,1);
+  --ease-nav:cubic-bezier(.4,0,.2,1);
+
   --gap:clamp(1rem, .8rem + .9vw, 1.5rem);
   --section:clamp(2.75rem, 2rem + 3vw, 5rem);
 }
@@ -102,7 +109,6 @@ main:focus{ outline:none; }
   cursor:pointer;
 }
 .btn svg{ inline-size:1.25em; block-size:1.25em; flex:none; fill:currentColor; }
-.btn:hover{ filter:brightness(1.08); }
 .btn-call{ background:var(--btn-bg); color:var(--btn-ink); }
 .btn-wa{ background:var(--wa); color:var(--wa-ink); }
 .btn-line{ background:var(--card); color:var(--link); border-color:currentColor; }
@@ -120,7 +126,6 @@ main:focus{ outline:none; }
 .brand span span{ display:block; color:var(--ink-soft); font-size:var(--text-s); line-height:1.3; }
 .nav{ display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; margin-inline-start:auto; }
 .nav a{ padding-block:.5rem; color:var(--ink); font-weight:600; text-decoration:none; }
-.nav a:hover{ text-decoration:underline; }
 .menuBtn{ display:none; margin-inline-start:auto; padding-inline:1rem; }
 @media (max-width:60em){
   .nav,.header .btn-call{ display:none; }
@@ -259,7 +264,6 @@ body:not(.high-contrast) .hero{ --btn-bg:#FFFFFF; --btn-ink:var(--navy); }
   display:grid; align-content:start; gap:.15rem; block-size:100%; padding:1rem 1.15rem;
   background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:.75rem; text-decoration:none;
 }
-.linkGrid a:hover{ border-color:var(--link); }
 .linkGrid strong{ color:var(--link); font-size:var(--text-l); text-decoration:underline; }
 
 /* FAQ */
@@ -276,9 +280,6 @@ body:not(.high-contrast) .hero{ --btn-bg:#FFFFFF; --btn-ink:var(--navy); }
 }
 .faq details[open] > summary::before{ rotate:-45deg; }
 .faq details p{ padding-inline-start:1.6rem; padding-block-end:1.15rem; max-inline-size:44rem; }
-@media (prefers-reduced-motion:no-preference){
-  .faq summary::before{ transition:rotate .2s; }
-}
 
 /* Contact */
 .contactGrid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap:clamp(1.5rem, 4vw, 4rem); }
@@ -334,7 +335,7 @@ textarea{ min-block-size:7rem; resize:vertical; }
 /* Mobile call bar. The toolbar button sits in its free slot, so it never covers content. */
 .mobileBar{ display:none; }
 @media (max-width:48em){
-  body{ padding-block-end:5rem; }
+  .footer{ padding-block-end:calc(6rem + env(safe-area-inset-bottom)); }
   .mobileBar{
     position:fixed; inset-inline:0; inset-block-end:0; z-index:30;
     display:grid; grid-template-columns:1fr 1fr; gap:.6rem;
@@ -344,6 +345,57 @@ textarea{ min-block-size:7rem; resize:vertical; }
   .mobileBar .btn{ padding-inline:.4rem; }
   .a11yFab{ inset-block-end:calc(.5rem + env(safe-area-inset-bottom)); inset-inline-end:.6rem; }
 }
+
+/* Motion. Colour feedback always runs; anything that moves is opt-in below. */
+a,.btn,.iconBtn,.a11yBtn,.linkGrid a{
+  transition:color var(--t-control) var(--ease-out), background-color var(--t-control) var(--ease-out),
+    border-color var(--t-control) var(--ease-out), text-decoration-color var(--t-control) var(--ease-out),
+    box-shadow var(--t-control) var(--ease-out), filter var(--t-control) var(--ease-out),
+    translate var(--t-control) var(--ease-out);
+}
+.nav a,.menu nav a{ text-decoration:underline; text-decoration-color:transparent; text-decoration-thickness:2px; }
+@media (hover:hover){
+  .btn:hover,.iconBtn:hover,.a11yBtn:hover{ filter:brightness(.94); }
+  .nav a:hover,.menu nav a:hover{ color:var(--link); text-decoration-color:currentColor; }
+  :is(.prose,.crumbs,.footer) a:hover{ text-decoration-thickness:2px; }
+  .footer a:hover,.hero .crumbs a:hover{ color:var(--display-ink); }
+  .linkGrid a:hover{ border-color:var(--link); box-shadow:0 .4rem 1rem rgb(8 26 49 / .12); }
+}
+.btn:active,.iconBtn:active,.a11yBtn:active{ filter:brightness(.82); transition-duration:0s; }
+
+@media (prefers-reduced-motion:no-preference){
+  .btn:active,.iconBtn:active,.a11yBtn:active,.linkGrid a:active{ translate:0 1px; }
+  @media (hover:hover){ .linkGrid a:hover:not(:active){ translate:0 -2px; } }
+
+  .menu[open]{ animation:drop-in var(--t-disclosure) var(--ease-out); }
+  .menu[open]::backdrop{ animation:fade-in var(--t-disclosure) var(--ease-out); }
+  .a11yPanel:not([hidden]){ animation:rise-in var(--t-disclosure) var(--ease-out); }
+
+  .faq summary::before{ transition:rotate var(--t-disclosure) var(--ease-out); }
+  .faq details::details-content{
+    interpolate-size:allow-keywords; overflow:clip; contain:layout; opacity:0;
+    transition:block-size, opacity, content-visibility;
+    transition-duration:var(--t-disclosure);
+    transition-timing-function:var(--ease-out);
+    transition-behavior:allow-discrete;
+  }
+  .faq details:not([open])::details-content{ block-size:0; }
+  .faq details[open]::details-content{ opacity:1; }
+
+  /* Page cross-fade. Browsers without support just load the next page. */
+  @view-transition{ navigation:auto; }
+  .header{ view-transition-name:site-header; }
+  .mobileBar{ view-transition-name:mobile-bar; }
+  .a11yFab{ view-transition-name:a11y-button; }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){
+    animation-duration:var(--t-page); animation-timing-function:var(--ease-nav);
+  }
+  ::view-transition-group(mobile-bar){ z-index:1; }
+  ::view-transition-group(a11y-button){ z-index:2; }
+}
+@keyframes fade-in{ from{ opacity:0; } }
+@keyframes drop-in{ from{ opacity:0; translate:0 -.6rem; } }
+@keyframes rise-in{ from{ opacity:0; translate:0 .6rem; } }
 
 /* Toolbar modes */
 body.high-contrast{
