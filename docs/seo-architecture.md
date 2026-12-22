@@ -87,4 +87,4 @@ That markup is not eligible for Google’s Local Business rich result. Google’
 
 `llms.txt` stays for compatibility with other systems. It is not expected to improve or reduce Google Search ranking or visibility.
 
-`sameAs` is limited to profiles rechecked on 27 September 2026 with the same name, phone 052-2230741, and website `avisherut.info`: Google Maps `cid=217656120142298216`, the B144 business profile, and Easy page `3396589`. The D.co.il profile is not included because the number it displays is 072-3210760.
+`sameAs` is limited to profiles rechecked on 27 September 2026 with the same name, phone 052-2230741, and website `avisherut.info`: Google Maps `cid=217656120142298216`, the B144 business profile, and Easy page `3396589`. The Facebook page was added on 22 December 2026. The D.co.il profile is not included because the number it displays is 072-3210760.
