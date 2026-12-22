@@ -285,6 +285,18 @@ body:not(.high-contrast) .band{ --btn-bg:#FFFFFF; --btn-ink:var(--navy); }
 }
 .linkGrid strong{ color:var(--link); font-size:var(--text-l); text-decoration:underline; }
 
+/* Customer quotes */
+.quoteLead,.quotes figure{ display:grid; gap:1rem; margin:0; }
+.quoteLead blockquote,.quotes blockquote{ margin:0; }
+.quoteLead figcaption,.quotes figcaption{ display:grid; gap:.15rem; font-size:var(--text-s); }
+.quoteLead{ padding:clamp(1.35rem, 4vw, 2.5rem); background:var(--navy); color:#fff; border-radius:1rem; }
+.quoteLead blockquote{ max-inline-size:38rem; font-size:calc(clamp(1.35rem, 1.1rem + 1.1vw, 1.9rem) * var(--fontScale)); font-weight:700; line-height:1.4; text-wrap:balance; }
+.quoteLead strong{ color:var(--amber); font-size:var(--text-m); }
+.quotes{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap:1.5rem 2.5rem; margin-block:1.75rem; padding:0; list-style:none; }
+.quotes figure{ block-size:100%; align-content:space-between; padding-block-start:1rem; border-block-start:3px solid var(--amber); }
+.quotes figcaption span{ color:var(--ink-soft); }
+.moreReviews{ margin-block-end:.85rem; }
+
 /* Short cards: two per row on phones */
 @media (max-width:48em){
   .linkGrid.compact{ grid-template-columns:repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
