@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_TYPES = {
+    "OpeningHoursSpecification",
     "WebPage",
     "WebSite",
     "BreadcrumbList",
@@ -42,7 +43,9 @@ BANNED_CLAIMS = [
     "תוך שעות",
     "תוך מספר שעות",
     "אסירי ציון",
-    "08:30",
+    "19:00",
+    "19:30",
+    "20:00",
     "שירות באנגלית",
     "המוביל",
     "הטוב ביותר",
@@ -237,6 +240,23 @@ def faq_mismatches(data, source: str) -> list[str]:
     return [] if marked == visible else ["FAQPage markup differs from the visible FAQ"]
 
 
+def hours_mismatches(source: str) -> list[str]:
+    """Homepage opening hours must match the hours shown in its text."""
+    found = re.search(r'"openingHoursSpecification":\s*(\{.*?\})', source, flags=re.S)
+    if not found:
+        return ["missing openingHoursSpecification"]
+    spec = json.loads(found.group(1))
+    problems = []
+    if spec.get("dayOfWeek") != ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"]:
+        problems.append("opening days differ from Sunday-Thursday")
+    shown = f"{spec['opens'].lstrip('0')}–{spec['closes'].lstrip('0')}"
+    text = re.sub(r"<[^>]+>", "", re.sub(r"<script.*?</script>", " ", source, flags=re.S))
+    visible = re.findall(r"ראשון–חמישי ([\d:]+–[\d:]+)", text)
+    if set(visible) != {shown}:
+        problems.append(f"visible hours {visible} do not match structured data {shown}")
+    return problems
+
+
 def main() -> int:
     failures: list[str] = []
     pages: dict[str, PageParser] = {}
@@ -281,6 +301,8 @@ def main() -> int:
 
         if '<html lang="he" dir="rtl">' not in source:
             failures.append(f"{name}: missing lang=he dir=rtl")
+        if name == "index.html":
+            failures.extend(f"{name}: {problem}" for problem in hours_mismatches(source))
         footers.setdefault("".join(re.findall(r"<footer.*?</footer>", source, flags=re.S)), []).append(name)
 
         for blob in parser.jsonld:

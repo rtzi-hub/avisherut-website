@@ -47,7 +47,7 @@ Each new indexable page includes:
 - a self-canonical on `https://avisherut.info/.../`
 - Open Graph title, description, and URL
 - visible breadcrumbs and `BreadcrumbList`
-- `HomeAndConstructionBusiness` (a `LocalBusiness` subtype) only with verified fields (no address, hours, rating, or geo until those facts are cleared)
+- `HomeAndConstructionBusiness` (a `LocalBusiness` subtype) only with verified fields (no address, rating, or geo; hours are confirmed and appear on the homepage node)
 - phone `tel:+972522230741` and WhatsApp `https://wa.me/972522230741`
 - crawlable `<a href>` links
 - the shared header, footer hub, accessibility toolbar and mobile call bar. There is no build step, so a change to one must be copied to every page; the validator fails if the footers differ
@@ -79,7 +79,7 @@ No export is in the repository. Homepage title, H1 and canonical were kept for t
 
 `ApplianceRepair` is not a Schema.org type (the type URL returned 404). `LocalBusiness` is a valid Schema.org type. The site uses its subtype `HomeAndConstructionBusiness`. Every business node uses `@id` `https://avisherut.info/#business`.
 
-That markup is not eligible for Google’s Local Business rich result. Google’s documentation requires a physical `address`, and the customer-facing address is unresolved. No address is published to chase that rich result.
+That markup is not eligible for Google’s Local Business rich result. Google’s documentation requires a physical `address`, and customers do not visit the business address. No address is published to chase that rich result.
 
 `FAQPage` markup on these pages is valid Schema.org when it matches the visible questions. Google Search FAQ rich-result support is discontinued: FAQ rich results stopped appearing in Google Search on 7 May 2026, and Google removed the FAQ rich-result documentation in June 2026. Do not describe this markup as eligible for, or useful for, a Google FAQ rich result. Keep the visible FAQ content. Do not remove the existing `FAQPage` JSON-LD only because the rich result is gone.
 
