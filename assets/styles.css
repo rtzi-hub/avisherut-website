@@ -491,3 +491,39 @@ body.highlight-links a:not(.btn){
 
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
 @media print{ .header,.mobileBar,.a11yFab,.a11yPanel{ display:none; } }
+
+/* Strongly enlarged browser: at 200% zoom a phone is about 180px wide.
+   Under 320px everything is one column and the header and call bar stay compact. */
+@media (max-width:19.99em){
+  :root{ --head-1:min(calc(1.7rem * var(--fontScale)), 15vw); --head-2:min(calc(1.4rem * var(--fontScale)), 13vw);
+    --head-3:min(calc(1.2rem * var(--fontScale)), 12.5vw);
+    --text-l:min(calc(1.125rem * var(--fontScale)), 12vw); --text-m:min(calc(1.0625rem * var(--fontScale)), 11.5vw); }
+  .topbar{ gap:.5rem; padding-block:.35rem; }
+  .brand{ gap:.4rem; }
+  .brand img{ inline-size:2rem; }
+  .brand strong{ font-size:min(var(--text-m), 1.0625rem); line-height:1.1; }
+  .brand span span{ position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .menuBtn{ min-block-size:2.75rem; padding:.3rem .5rem; font-size:min(var(--text-s), 1rem); }
+  .heroGrid,.heroInner .heroGrid{ grid-template-columns:minmax(0,1fr); grid-template-areas:"title" "body" "photo"; }
+  .heroFigure{ inline-size:min(100%, 11rem); }
+  .heroBody,.serviceBody{ grid-template-columns:minmax(0,1fr); }
+  .btn{ padding-inline:.4rem; gap:.35rem; min-inline-size:0; font-size:min(1em, 1.0625rem); }
+  /* Each code sits above its explanation */
+  .panelTop{ padding:.8rem; }
+  .serviceBody{ padding:.8rem; }
+  .display{ margin-inline:.6rem; }
+  .codes{ grid-template-columns:minmax(0,1fr); padding:.8rem; }
+  .codes div{ grid-template-columns:minmax(0,1fr); }
+  .codes dt{ text-align:end; white-space:normal; }
+  .a11yPanel{ padding:.75rem; }
+  .a11yHead{ gap:.4rem; }
+  .a11yHead strong{ min-inline-size:0; font-size:1rem; }
+  .field,.field > *{ min-inline-size:0; max-inline-size:100%; }
+  /* Icons only: the labels stay in the accessible name */
+  .mobileBar{ gap:.4rem; padding:.4rem; padding-inline-end:3.75rem; padding-block-end:calc(.4rem + env(safe-area-inset-bottom)); }
+  .mobileBar .btn{ min-block-size:2.75rem; padding:.2rem; gap:0; font-size:0; }
+  .mobileBar .btn svg{ inline-size:1.6rem; block-size:1.6rem; }
+  /* The bar stays, so the toolbar button always sits in its slot and never on page content */
+  .ctaInView .mobileBar:not(:focus-within){ visibility:visible; opacity:1; translate:none; }
+  .a11yFab{ inline-size:2.75rem; block-size:2.75rem; inset-block-end:calc(.4rem + env(safe-area-inset-bottom)); inset-inline-end:.4rem; }
+}
