@@ -73,7 +73,7 @@ Until then, do not put analytics code in production HTML.
 
 ## Search Console
 
-No export is in the repository. Homepage title, H1 and canonical were kept for that reason.
+No export is in the repository. The canonical was kept for that reason. The homepage title and H1 were kept until 23 December 2026, when the owner side approved new ones after a crawl and a Search Console report. The old title was 699 pixels wide and opened with the brand, so the city could be cut off. "טכנאי מכונות כביסה בהוד השרון" had 85 impressions, position 7.0 and no clicks in three months. Compare around 21 January 2027 using the last 28 days. Previous title, if it has to be restored: "אבי צדקי – שירות למוצרי חשמל | טכנאי מכונות כביסה, מייבשים, מדיחים ותנורים בהוד השרון".
 
 ## Structured data
 
