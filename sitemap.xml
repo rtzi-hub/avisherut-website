@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://avisherut.info/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://avisherut.info/services/washing-machines/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://avisherut.info/services/dryers/</loc>
@@ -26,15 +26,15 @@
   </url>
   <url>
     <loc>https://avisherut.info/areas/raanana/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://avisherut.info/areas/herzliya/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://avisherut.info/areas/ramat-hasharon/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://avisherut.info/areas/hod-hasharon/washing-machines/</loc>
@@ -43,6 +43,18 @@
   <url>
     <loc>https://avisherut.info/areas/kfar-saba/washing-machines/</loc>
     <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://avisherut.info/areas/raanana/washing-machines/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://avisherut.info/areas/herzliya/washing-machines/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://avisherut.info/areas/ramat-hasharon/washing-machines/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://avisherut.info/accessibility.html</loc>

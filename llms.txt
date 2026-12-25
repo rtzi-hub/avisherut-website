@@ -16,6 +16,9 @@
 - [רמת השרון](https://avisherut.info/areas/ramat-hasharon/)
 - [מכונות כביסה בהוד השרון](https://avisherut.info/areas/hod-hasharon/washing-machines/)
 - [מכונות כביסה בכפר סבא](https://avisherut.info/areas/kfar-saba/washing-machines/)
+- [מכונות כביסה ברעננה](https://avisherut.info/areas/raanana/washing-machines/)
+- [מכונות כביסה בהרצליה](https://avisherut.info/areas/herzliya/washing-machines/)
+- [מכונות כביסה ברמת השרון](https://avisherut.info/areas/ramat-hasharon/washing-machines/)
 
 ## מידע נוסף
 - [הצהרת נגישות](https://avisherut.info/accessibility.html)

@@ -18,6 +18,11 @@ GitHub Pages for this repository is a legacy Jekyll build from the repository ro
 | `/areas/ramat-hasharon/` | Subject: built-in appliances. |
 | `/areas/kfar-saba/washing-machines/` | Washing machines in Kfar Saba only. Search Console showed this as the top query (143 impressions, position 11.5, three months to 22 December 2026). Child of `/areas/kfar-saba/`, which links here for washers so the two do not compete. |
 | `/areas/hod-hasharon/washing-machines/` | Washing machines in Hod Hasharon. Subject: first steps in a flood, a real local case and what to ask a technician. The homepage stays the general Hod Hasharon page. |
+| `/areas/raanana/washing-machines/` | Washing machines in Raanana. Subject: noise, vibration and a machine that moves. |
+| `/areas/herzliya/washing-machines/` | Washing machines in Herzliya. Subject: laundry not clean, no heating, smell. |
+| `/areas/ramat-hasharon/washing-machines/` | Washing machines in Ramat Hasharon. Subject: does not turn on, trips the breaker. |
+
+The three pages above were added on 25 December 2026. A manual Google check that day found the site on page one for washing-machine searches in Hod Hasharon and Kfar Saba, which have such a page, and not for Raanana, Herzliya or Ramat Hasharon, which did not. Compare in Search Console after about four weeks.
 | `/accessibility.html` | Accessibility statement. |
 
 Each city page has its own subject because no city-specific facts are confirmed. Real jobs, photos or customer quotes per city would strengthen them.
